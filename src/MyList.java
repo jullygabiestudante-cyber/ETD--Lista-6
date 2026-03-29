@@ -9,13 +9,17 @@ public class MyList {
         MyArrayList lista = new MyArrayList(10);
         int opcao,index,valor;
         Scanner sc = new Scanner(System.in);
-        System.out.println("Elementos Atuais :");
+        System.out.println ("Elementos Atuais :");
 
         lista.add(10);
         lista.add(20);
         lista.add(30);
+        lista.add(50);
+        lista.add(60);
+        lista.add(70);
 
-        lista.display();
+        lista.display1();
+
 
         Menu mu = new Menu();
         mu.menu();
@@ -56,7 +60,9 @@ public class MyList {
                     lista.removeAt(index);
                     break;
                 case 7: // remove
-                    lista.remove();
+                    System.out.println("Qual elemento deseja Excluir:");
+                    valor = sc.nextInt();
+                    lista.remove(valor);
                     break;
                 case 8: // find
 
@@ -71,10 +77,15 @@ public class MyList {
                     lista.get(index);
                     break;
                 case 10:
-                    lista.set(20);
+                    valor = sc.nextInt();
+                    index = sc.nextInt();
+
                     break;
                 case 11:
-                    lista.addSorted();
+                    System.out.println("Digite o valor para adicionar:");
+                    valor = sc.nextInt();
+                    lista.addSorted(valor);
+                    break;
                 case 0:
                     System.out.println("Saindo .....");
                     break;

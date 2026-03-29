@@ -93,10 +93,30 @@ public class MyArrayList implements MyArrayListTAD {
 
     @Override
 
-    public void remove() {
+    public void remove( int valor ){
+        int index = 0;
+        boolean achou;
+       do {
+            achou = false;
+           for (int i = 0; i < size; i++) {
+               if (array[i] == valor) {
+                   index= i;
+                   for (int j = index; j < size - 1; j++) {
+                       array[i] = array[i + 1];
+                   }
 
+                       size--;
+                       achou = true;
+                       break;
 
+               }
+           }
+       }while(achou);
+
+            display();
     }
+
+
 
     @Override
     public void removeLast() {
@@ -152,30 +172,79 @@ public class MyArrayList implements MyArrayListTAD {
 
 
     @Override
-    public void set(int valor) {
+    public void set(int index, int valor) {
 
-    }
-
-    public void addSorted() {
-
-    }
-
-    public void display() {
-        int i;
-        for (i = 0; i < size; i++) System.out.println(array[i]);
-
-    }
-
-    public boolean isEmpy() {
-        if (size == capacidade) {
+        if (index >= 0 && index < size) {
+            array[index] = valor;
+            display();
+        } else {
+            System.out.println("Erro: O índice " + index + " não existe na lista atual.");
         }
-        return size == 0;
     }
 
-    public void isFull(){
-        if( size >= capacidade)
-            System.out.println("Lista cheia");
+        public void addSorted ( int valor){
+            //Ordena a Lista;
+            int i, j, aux, index = size;
+
+            for (i = 0; i < size - 1; i++) {
+                for (j = i + 1; j < size; j++) {
+
+                    if (array[i] > array[j]) {
+                        aux = array[i];
+                        array[i] = array[j];
+                        array[j] = aux;
+
+                    }
+                }
+
+
+            }
+            // Busca a posicao onde inserir
+            for (i = 0; i < size; i++) {
+
+                if (array[i] > valor) {
+                    index = i;
+                    break;
+                }
+
+            }
+            // insere a posicao se tiver espaço
+            if (size < capacidade) {
+
+                for (i = size; i > index; i--) {
+                    array[i] = array[i - 1];
+
+                }
+
+                array[index] = valor;
+                size++;
+            }
+
+            display();
+
+
+        }
+
+
+        public void display() {
+            int i;
+            for (i = 0; i < size; i++) System.out.println(array[i]);
+
+        }
+        public void display1() {
+        int i;
+        for (i = 0; i < size; i++) System.out.print("[" +array[i] + "];");
+
     }
 
+        public boolean isEmply() {
+            return size == 0;
+        }
 
-}
+        public void isFull(){
+            if( size >= capacidade)
+                System.out.println("Lista cheia");
+        }
+
+
+    }
